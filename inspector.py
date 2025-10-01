@@ -2,12 +2,12 @@ import sqlite3
 
 DB_FILE = 'base_receita.sqlite'
 
-# NOVO: Palavras-chave que vamos procurar nos nomes das colunas
+# Palavras-chave nomes das colunas
 KEYWORDS = ['operadora', 'carrier', 'telecom', 'portabilidade', 'vivo']
 
 print(f"--- INSPECIONANDO O BANCO DE DADOS: {DB_FILE} ---\n")
 
-# Lista para armazenar as colunas suspeitas que encontrarmos
+# Lista para armazenar as colunas suspeitas
 found_columns = []
 
 try:
@@ -38,15 +38,14 @@ try:
                 col_id, col_name, col_type, _, _, _ = column
                 print(f"  - Coluna: {col_name} (Tipo: {col_type})")
                 
-                # NOVO: Verifica se o nome da coluna contém alguma palavra-chave
+                # Verifica se o nome da coluna contém alguma palavra-chave
                 for keyword in KEYWORDS:
                     if keyword in col_name.lower():
                         found_columns.append((table_name, col_name))
-                        # Se já encontrou uma keyword, não precisa checar as outras para esta mesma coluna
                         break 
             print("-" * 20)
 
-        # NOVO: Exibe o resumo da busca no final
+        # Exibe o resumo da busca no final
         print("\n--- RESUMO DA BUSCA POR COLUNA DE OPERADORA ---\n")
         if not found_columns:
             print("BUSCA CONCLUÍDA: Nenhuma coluna com nome suspeito de conter informação de operadora foi encontrada.")
